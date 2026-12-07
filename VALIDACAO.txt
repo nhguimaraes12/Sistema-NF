@@ -1,0 +1,4 @@
+VALIDACAO v1.45.0
+O relatório atual é RELATORIO-SEGURANCA-v1.45.md e auditoria/RELATORIO-v1.45.json.
+Relatórios de versões anteriores descrevem somente suas respectivas versões.
+Não há aprovação irrestrita de produção.

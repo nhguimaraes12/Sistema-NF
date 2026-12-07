@@ -1,0 +1,54 @@
+VERSÃO 1.19 — HIPER PIX PELAS COLUNAS NF PIO XII E NF KEV
+
+COMO USAR
+1. Baixe um backup JSON no aplicativo em uso.
+2. Extraia este ZIP em uma pasta nova e abra INICIAR_APP.bat.
+3. Restaure seu backup. Os cadastros das empresas precisam existir para fazer
+   a associação dos nomes. Não há dados pessoais nem cadastros de teste no ZIP.
+4. Clique em Importar HIPER PIX e escolha sua planilha XLSX.
+5. A tela reconhece EMPRESAS, NF PIO XII e NF KEV automaticamente.
+6. Confira a extração. A data do nome do arquivo não é tratada como extração.
+7. Confira a empresa correspondente. Se o nome no sistema for diferente,
+   selecione o cadastro correto. A associação do nome e região será lembrada.
+8. Confira os valores atuais e os valores após importar e confirme a importação.
+
+DESTINO DOS VALORES
+NF PIO XII → Hiper PIX do cadastro PIO XII.
+NF KEV → Hiper PIX do cadastro KEV.
+A apuração das vendas de canhotos permanece intacta. Bônus e 3,4% também.
+POSITIVADOS e VENDAS não são usados como valores em reais.
+As duas colunas são importadas juntas, independentemente do tomador selecionado
+na tela principal. O tomador de cada coluna é respeitado.
+Se um dos tomadores ainda não tiver cadastro naquela extração, ele é criado com
+Hiper PIX e sem inventar valor de apuração, bônus, 3,4% ou número esperado.
+
+NOMES E LINHAS REPETIDAS
+Nomes são comparados sem diferenciar acentos, pontuação e maiúsculas.
+O sistema aceita nome completo ou parte exata do nome separada por barra.
+Se houver vários CNPJs possíveis ou nenhum nome correspondente, pede associação.
+Não escolhe uma empresa automaticamente apenas por região ou valor.
+A associação manual fica salva no backup, com nome/região da origem e CNPJ.
+Linhas associadas ao mesmo CNPJ, extração e tomador são somadas dentro da planilha.
+A prévia final destaca quantas linhas foram agrupadas; o histórico guarda as origens.
+Células em branco são ignoradas; zero explícito é importado como zero.
+
+VALORES EXISTENTES E REPETIÇÃO
+Neste modelo a planilha preenche o valor de Hiper PIX, sem somá-lo ao valor de
+canhotos. Se houver Hiper PIX prévio, a prévia mostra atual e após importar:
+a substituição desse campo só acontece ao confirmar a importação.
+O mesmo arquivo não é contado novamente. Um arquivo diferente para a mesma
+extração passa novamente pela prévia, sem acumular o saldo antigo automaticamente.
+A revisão dos cadastros afetados é reaberta para conferir os novos totais.
+Outros layouts XLSX/CSV continuam disponíveis pela importação anterior.
+
+VALIDAÇÃO
+Leitura e importação da planilha fornecida verificadas no navegador, em uma
+pasta isolada com CNPJs fictícios e nomes da planilha. A associação aos CNPJs reais
+do seu backup será conferida na sua prévia; esses dados não estavam disponíveis.
+14 verificações específicas de Hiper PIX aprovadas: cabeçalhos reais, leitura
+linha a linha, totais, agrupamento de nomes repetidos, pendências de associação,
+nomes lembrados, extração, zero, branco, valor inválido, preservação de canhotos
+e adicionais, histórico e bloqueio do arquivo repetido.
+As 17 verificações da soma de apurações e as 20 da associação de NFS-e continuam
+aprovadas. Tela conferida visualmente; gravação dos valores e associações verificada.
+A planilha original foi apenas lida e não foi modificada.

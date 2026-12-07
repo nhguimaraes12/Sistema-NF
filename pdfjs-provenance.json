@@ -1,0 +1,12 @@
+{
+  "name": "pdfjs-dist",
+  "version": "6.5.438",
+  "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+  "integrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
+  "integrityVerified": true,
+  "files": {
+    "pdf.mjs": "2792b7c390ad6d5f4245d326b70deebbc990fa4bcac691412f6df886abb9e867",
+    "pdf.worker.mjs": "8336aabf764cb08c818555a2fd2545e4fed10837146de927564875c93b3c4f83",
+    "LICENSE-pdfjs.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  }
+}

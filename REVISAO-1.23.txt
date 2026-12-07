@@ -1,0 +1,63 @@
+VERSÃO 1.23 — REVISÃO DO LOTE 25.10.RAR
+
+RESULTADO
+O arquivo contém 209 PDFs. Um deles (TRÊS CAP) contém três notas, totalizando
+211 notas. O leitor foi ajustado para os modelos deste lote.
+207 notas tiveram CNPJ do prestador, tomador, edição, número e valor lidos.
+4 PDFs de Ester Caturelli/Marise Santana (PIO XII e KEV) não possuem texto
+extraível: precisam de OCR externo, reexportação pesquisável ou revisão manual.
+12 notas declaram edições 369, 370 ou 371 dentro do lote de 25/10. Essa informação
+foi preservada. Elas ficam para revisão na importação de um lote 376.
+
+TESTE COMPLETO
+No navegador, com cadastros de teste e extração do lote 376:
+195 notas associadas automaticamente; 16 para revisar (12 edições + 4 sem texto).
+Dados gravados em disco conferidos. Canhotos e Hiper PIX preservados.
+O RAR não contém o backup do aplicativo: a associação aos seus cadastros reais
+precisa de CNPJ, tomador e extração correspondentes no backup que você restaurar.
+Os cadastros de teste não acompanham este pacote.
+
+MELHORIAS
+- DANFSe e DANFESe 2.0 de diferentes municípios.
+- Rótulos fragmentados, colunas centralizadas e ordem interna do texto diferente
+  da ordem visual. A posição dos campos é usada sem presumir pelo nome do arquivo.
+- Prestador/fornecedor, tomador/adquirente, tomador do serviço, dados do prestador
+  e dados do tomador nos modelos municipais de Porto Ferreira, Mococa, Casa Branca
+  e Ribeirão Preto, além de Franca e demais variações do lote.
+- Valor da operação/serviço e valor bruto, sem confundir impostos ou IBS/CBS.
+- Edição com número por extenso, Ed., vírgulas e pequenas variações. Datas como
+  Edição 25/10/2026 não são tratadas como edição 25.
+- Várias notas no mesmo PDF são tratadas por página quando identificadas com
+  segurança. A origem arquivo/página fica registrada e não se repete na reimportação.
+- Uma página não reconhecida em um PDF com várias notas fica para revisão.
+- Extração do lote informada antes de selecionar PDFs. Diferenças são bloqueadas
+  para revisão, mesmo se existir cadastro de outra semana.
+- A tabela é atualizada ao concluir o lote, preservando gravação por nota e
+  progresso por arquivo para reduzir o custo de desenhar a tela durante a leitura.
+- Associações semanais fixas de Hiper PIX mantidas.
+
+TRÊS CAP
+O arquivo na pasta PIO XII contém as NFs 244 (KEV), 245 (PIO XII) e 246 (PIO XII).
+O tomador do documento é respeitado, independentemente da pasta.
+Duas NFs no mesmo cadastro continuam sujeitas à conferência de múltiplas notas
+já existente; a importação não presume que ambas estejam corretas para o fechamento.
+
+COMO ATUALIZAR
+1. Baixe um backup JSON no aplicativo atual.
+2. Extraia este pacote em uma nova pasta. Abra INICIAR_APP.bat e restaure o backup.
+3. Extraia os PDFs do RAR. O aplicativo recebe PDFs, não o RAR diretamente.
+4. Clique em Importar lote de NFS-e e informe 376 para este fechamento.
+5. Selecione os PDFs de cada pasta. Pode importar KEV e PIO XII em lotes separados.
+6. Para pendências antigas, selecione os PDFs originais novamente; os novos
+   campos de posição/página não existem na leitura antiga.
+7. Confira Notas para associar e o relatório Conferencia-do-lote.html.
+O mesmo PDF já associado não é duplicado. As escolhas de empresas do Hiper PIX
+acompanham o backup e permanecem fixas entre semanas.
+
+VALIDAÇÃO
+79 verificações anteriores aprovadas. Teste adicional do lote inteiro verifica:
+209 PDFs/211 notas, 207 leituras completas, 195 associações/16 pendências no lote
+376, páginas de TRÊS CAP, preservação de campos, fila sem duplicação e repetição
+sem duplicar notas. Importação completa também executada no navegador.
+Modelos novos e documentos ilegíveis podem exigir revisão. Sem consulta externa
+de autenticidade e sem OCR incorporado.

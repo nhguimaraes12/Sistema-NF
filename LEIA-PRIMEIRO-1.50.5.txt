@@ -1,0 +1,3 @@
+RELATORIO DO GERENTE: SOMENTE PAGOS
+O relatorio lista somente reembolsos pagos. Desfazer pago retira a empresa do relatorio; registrar pagamento inclui.
+Ao importar outra planilha, indique a coluna PG/Pago com valores Pago, Sim ou X. Nao pago, Pendente ou vazio ficam fora. Se todas as linhas ja estiverem pagas, marque a confirmacao explicita na previa. Esta confirmacao vale para as linhas do relatorio importado, sem registrar pagamentos na base financeira. Valores nao sao recalculados.

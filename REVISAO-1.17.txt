@@ -1,0 +1,37 @@
+VERSÃO 1.17 — SOMAR APURAÇÕES DO MESMO CADASTRO
+
+REGRA CONFIRMADA PELO USUÁRIO
+PDFs diferentes do mesmo CNPJ, extração e tomador são somados na apuração.
+Exemplo: R$ 140,00 + novo PDF de R$ 80,00 = R$ 220,00.
+PDFs distintos com valores iguais também são somados.
+PIO XII e KEV continuam separados, assim como extrações diferentes.
+HIPER PIX, bônus e 3,4% não são somados a partir do PDF de apuração nem alterados.
+O valor atual é a base da soma, inclusive quando cadastrado manualmente.
+
+ARQUIVOS E HISTÓRICO
+O mesmo conteúdo de PDF não é importado novamente, mesmo com nome diferente.
+A identificação usa SHA-256. Um PDF reemitido com conteúdo diferente é outro
+arquivo: confira se é uma nova apuração ou uma substituição antes de importar.
+Cada importação registra arquivo, valor individual, cadastro e hash; o histórico
+mantém o texto extraído, o total anterior e o total após a soma.
+Ao editar o cadastro, abra PDFs de apuração deste cadastro para ver as origens.
+Arquivos importados antes desta versão podem não ter valor individual registrado.
+Alterações manuais no total permanecem possíveis e registradas no histórico.
+
+COMO TESTAR SEM ALTERAR A PASTA EM USO
+1. Baixe um backup JSON no aplicativo atual.
+2. Extraia este ZIP em uma pasta nova e abra INICIAR_APP.bat.
+3. Use Restaurar backup para carregar seus dados na pasta nova.
+4. Reprocesse as pendências antigas: elas serão avaliadas pela regra de soma.
+5. Para PDFs reconhecidos, a soma é automática. Na revisão manual, confira
+   a apuração individual do PDF e a prévia atual + PDF = novo total;
+   clique em Confirmar soma.
+6. Na tabela, abra PIO XII ou KEV para consultar os PDFs daquele cadastro.
+7. Importe o mesmo arquivo novamente: o total deve permanecer igual.
+
+VALIDAÇÃO
+17 verificações aprovadas: soma automática e manual, mesma quantia em PDFs
+diferentes, bloqueio do mesmo hash, isolamento por tomador e extração, preservação
+de PIX/adicionais, histórico com valor individual, leitura inválida e limite da soma.
+Sintaxe de app.js e core.js verificada. Não foi feita nova revisão visual completa.
+O pacote não contém dados de teste nem dados pessoais do usuário.

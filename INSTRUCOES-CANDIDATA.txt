@@ -1,0 +1,4 @@
+CANDIDATA DE HOMOLOGACAO v1.45.0 — SEGURANCA DE PDFs
+Leia LEIA-PRIMEIRO-v1.45.md.
+Testes automatizados não substituem homologação no navegador e com os documentos reais.
+Preserve sua base, backup, ZIP e pasta anterior.

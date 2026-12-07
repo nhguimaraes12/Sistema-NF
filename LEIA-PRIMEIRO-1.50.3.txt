@@ -1,0 +1,2 @@
+PAGAMENTO DE VARIAS EMPRESAS
+Em Reembolsos > Pagamentos, marque Selecionar nas empresas desejadas. Use Selecionar disponiveis exibidas para selecionar o resultado atual da pesquisa. O resumo inclui selecoes fora do filtro. Limpar selecao desmarca todas. Trocar o mes limpa a selecao. Clique Marcar selecionadas como pagas e confira empresas, mes e total antes de confirmar. Um unico salvamento registra o lote com evento individual por empresa. Dados originais da planilha importada preservados.

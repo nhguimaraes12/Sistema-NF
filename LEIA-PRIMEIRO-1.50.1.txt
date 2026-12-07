@@ -1,0 +1,16 @@
+﻿VERSAO 1.50.1 — SELECAO DE MES DOS REEMBOLSOS
+
+Corrigido o controle de mes para funcionar com seletores explicitos no Firefox. O campo nativo type=month foi substituido por dois selects: Mes e Ano, mantendo internamente a referencia YYYY-MM usada pelos dados existentes.
+
+COMO ABRIR OUTUBRO
+1. Atualize para 1.50.1 pelo botao Verificar atualizacao.
+2. Abra Reembolsos.
+3. Em Mes de referencia, escolha Outubro e o ano desejado, por exemplo 2026.
+4. Abra Geral do mes para consultar e baixar o relatorio desse periodo.
+
+O mesmo seletor foi aplicado a Adicionar reembolso. Ao ler PDFs, o mes identificado continua sendo refletido no formulario. Ao editar um lancamento existente, sua referencia continua fixa, como antes. A mudanca de mes limpa apenas a selecao de empresas do relatorio do gerente; nao muda notas, pagamentos ou eventos.
+Historicos importados continuam seguindo as regras existentes de consulta e protecao. Esta correcao nao libera edicao de historicos, nao altera enquadramentos, datas, pagamentos ou calculos de reembolso. O formato de exportacao existente foi mantido (relatorio HTML para impressao/PDF).
+
+VALIDACAO
+Testadas selecao de Outubro/2026, troca de ano, permanencia do mes ao trocar de aba, selecao no formulario manual e geracao do arquivo Geral-Reembolsos-2026-10.html em DOM simulado. Nenhum POST de alteracao foi enviado nos testes. Dados e eventos da fixture permaneceram iguais. O calculo e as regras de reimbursements.js sao byte-identicos a versao 1.50.0.
+A validacao visual real no Firefox e o download pelo Drive para computador dependem do ambiente do usuario. Referencia sobre a variacao de suporte ao campo nativo: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/month

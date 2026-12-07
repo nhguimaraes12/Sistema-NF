@@ -1,0 +1,20 @@
+﻿SISTEMA DE APURACAO NFs 1.49.0 — NOVO CANAL
+Base: 1.48.22 recebida, preservando reembolsos, correcoes de prestador e bibliotecas.
+
+A nova instalacao usa %LOCALAPPDATA%\Sistema-Apuracao-NFs-V2\Dados. O instalador copia os dados anteriores sem altera-los. Depois da migracao, use apenas o atalho Apuracao NFs - Novo para novos lancamentos. A copia antiga permanece preservada, mas nao acompanha novos lancamentos automaticamente.
+
+INICIAR_APP.bat mantem o CMD enquanto o Chrome exibe o app. Minimize o CMD; fecha-lo encerra o servidor. Se o Chrome nao for encontrado nos caminhos padrao, abra manualmente a URL exibida.
+
+Dashboard: correta, pendente, divergente e suspeita de duplicidade. Previsto completo, emitido e diferenca por empresa/extração/tomador. A fila de PDFs informa totais da base toda. Empresas concluidas sao contadas por CNPJ+extracao, exigindo todos os cadastros existentes corretos; nao presume um tomador ausente.
+Excel de fechamento: Empresas (relatorio existente), Fechamento e Resumo por extracao/regiao/tomador. Diferenca=emitido-previsto. Emitido inclui todas as NFs, inclusive suspeitas; incompletos ficam sem previsto completo e sao contados no resumo. Nenhuma NF e descartada automaticamente.
+Duplicidade e suspeita quando ha mais de uma NF vinculada, hash repetido ou prestador+numero+serie repetidos. Sem serie cadastrada, confirme manualmente.
+Auditoria financeira do servidor: bonus, 3,4% e HIPER PIX, incluindo alteracoes recebidas por sincronizacao. Mostra antes/depois, usuario Windows, horario, revisao e gravacao confirmada. Arquivo local nao e inviolavel; nao oferece login individual. Falha entre gravacao e confirmacao exige conferir estado/revisao. Historico antigo depende dos eventos existentes.
+Backup JSON antes de cada gravacao e na abertura. Backup completo (estado, auditoria, ultimo estado e PDFs monitorados) na abertura normal; na atualizacao protegida usa os backups do proprio fluxo. BACKUP_COMPLETO.bat exige servidor fechado. Nao ha limpeza automatica. PDFs externos precisam de backup separado.
+Backup-Completo.ps1 -Mode Restaurar -Archive <zip> extrai em Dados\Restauracoes\<id>. Valide com Servidor.ps1 -DataRoot <pasta>\Dados -NotesRoot <pasta>\Notas usando caminhos absolutos. Backup JSON nao inclui PDFs binarios.
+
+NOVAS ATUALIZACOES
+A assinatura e nova. Verificar atualizacao consulta Atualizacoes-Navegador-V2 dentro da pasta de sincronizacao configurada. As publicacoes antigas nao foram alteradas e nao sao aceitas como publicacoes deste novo canal. O novo instalador e a etapa unica de confianca para a nova chave; depois o app continua exigindo manifestos assinados e hashes corretos.
+Nao copie UpdateTrust.json sobre a versao antiga. A chave privada de publicacao nao faz parte deste pacote.
+O instalador desativa a sincronizacao automatica inicialmente. A configuracao de pasta e preservada para a conferencia e sincronizacao manual. Antes de reativar, confira base, totais e PDFs e evite alternar entre a copia antiga e a nova.
+
+Homologue numa copia antes de usar oficialmente. Testes da entrega usam dados sinteticos; OCR com NFs reais, Chrome e upload/download pelo Drive dependem do ambiente real.

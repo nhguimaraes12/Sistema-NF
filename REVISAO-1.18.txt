@@ -1,0 +1,41 @@
+VERSÃO 1.18 — IMPORTAÇÃO DE NFS-e EM LOTE
+
+COMO USAR
+1. Faça um backup JSON no aplicativo atual.
+2. Extraia este pacote em uma pasta nova. Abra INICIAR_APP.bat e restaure o backup.
+3. Clique em Importar lote de NFS-e e selecione todos os PDFs desejados.
+4. As notas identificadas com segurança vão para o cadastro correspondente.
+5. Em Notas emitidas, consulte Notas para associar. Use Revisar e associar
+   para resolver dúvidas. Tentar novamente repete a identificação após ajustes
+   no cadastro. A fila de pendências é salva e acompanha o backup JSON.
+
+ASSOCIAÇÃO
+O sistema busca o CNPJ na seção do PRESTADOR, identifica PIO XII ou KEV na seção
+DO TOMADOR e lê número da NFS-e e valor dos serviços. Não usa o primeiro CNPJ
+indistintamente nem associa só pelo valor ou nome do arquivo.
+A extração explícita é respeitada. Sem extração no texto, a associação exige
+um único cadastro possível para aquele CNPJ e tomador. Se houver várias
+extrações, fica para revisão. Layouts não reconhecidos também ficam para revisão.
+Diferença entre o valor da NF e o total esperado não impede a associação segura;
+a conferência existente continua mostrando divergências de número ou valor.
+A associação não muda apuração, HIPER PIX, adicionais ou número esperado.
+A revisão prévia do cadastro permanece com o mesmo estado.
+
+DUPLICIDADE E HISTÓRICO
+Mesmo PDF não entra novamente, mesmo renomeado. Mesmo número de NF para o
+mesmo prestador em outro arquivo fica pendente para conferência.
+Cada nota fica registrada com nome do arquivo, hash, número, valor e cadastro.
+O texto extraído fica no histórico; o PDF original deve ser guardado por você.
+Este pacote não armazena uma cópia integral dos PDFs enviados pela seleção.
+PDFs sem texto (escaneados) precisam de OCR externo. A fila guarda o nome e
+motivo; após OCR, selecione o PDF legível ou faça a revisão com o original.
+
+VALIDAÇÃO
+20 verificações de associação em lote aprovadas: CNPJ do prestador separado
+do tomador, isolamento PIO XII/KEV, extrações ambíguas, número e valor ambíguos,
+CNPJ inválido, PDF vazio, duplicidade de hash/número, fila e reprocessamento.
+As 17 verificações da soma de apurações da versão 1.17 continuam aprovadas.
+Sintaxe dos arquivos verificada. Não houve nova validação visual completa nem
+validação com seus layouts reais de NFS-e, ainda não anexados a este chat.
+
+A soma de apurações da versão 1.17 foi mantida. Veja REVISAO-1.17.txt.

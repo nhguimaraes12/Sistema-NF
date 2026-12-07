@@ -1,0 +1,3 @@
+A versão 1.17 substitui a regra da revisão 1.16 por solicitação do usuário.
+PDFs diferentes do mesmo CNPJ, extração e tomador agora são somados.
+Veja REVISAO-1.17.txt para instruções e validação atualizadas.

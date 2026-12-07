@@ -1,0 +1,1 @@
+﻿Leia LEIA-PRIMEIRO-1.50.1.txt. Seletores explicitos de mes e ano nos reembolsos. Firefox, pesquisa global, instancia unica e backup preservados.

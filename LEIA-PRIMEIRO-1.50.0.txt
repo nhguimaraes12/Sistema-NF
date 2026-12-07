@@ -1,0 +1,23 @@
+﻿VERSAO 1.50.0 — PESQUISA GLOBAL
+
+Na barra lateral, abra Pesquisa global. Digite empresa, CNPJ, numero da NF ou valor. A busca consulta todas as extracoes, mesmo que outro sorteio esteja selecionado no topo, incluindo extracoes fechadas.
+
+MODOS
+- Tudo: pesquisa nomes, CNPJ, extracao, tomador, regiao, numeros e nomes de arquivos. Valores digitados no formato monetario, como 1.234,56 ou R$ 1.234,56, recebem correspondencia exata em centavos.
+- Empresa / CNPJ: nomes sem distinguir acentos/maiusculas e CNPJ com mascara ou parcial (a partir de tres digitos). O nome do cadastro atual tambem encontra registros antigos do mesmo CNPJ.
+- Numero da NF: correspondencia exata, ignorando zeros a esquerda. NF 42 encontra 00042, sem encontrar 142.
+- Valor exato: pesquisa apuracao, bonus, 3,4%, HIPER PIX, total previsto completo, valor emitido das NFs, valores identificados nas pendencias e valores individuais dos PDFs de apuracao quando registrados. O resultado indica o campo correspondente. Campos em branco nao sao tratados como zero.
+
+RESULTADOS
+Resultados identificam tipo, empresa/CNPJ, extracao, tomador, regiao, NF/arquivo, valor e situacao. Empresas do cadastro geral, apuracoes, NFs vinculadas, PDFs de apuracao e arquivos pendentes de revisao aparecem como itens distintos. Nao se deve somar valores dos resultados como se fossem um relatorio financeiro, pois podem representar documentos e seu cadastro correspondente.
+Ver registro abre a aba e o sorteio corretos. Para exclusoes, marque Incluir apuracoes e NFs excluidas do historico; Ver no historico leva ao arquivo correspondente sem restaurar nada automaticamente. Consultas e navegacao nao modificam os lancamentos. Restauracoes, edicoes e exclusoes continuam exigindo as acoes explicitas existentes.
+Sao exibidos ate 50 resultados por pagina. Anterior/Proxima percorrem os demais. A pesquisa continua preenchida ao voltar para essa aba; Limpar reinicia os criterios.
+
+ESCOPO
+Pesquisa metadados e valores de cadastros, apuracoes, NFs e fontes/pendencias de PDF de todas as extracoes. Nao varre texto completo dos PDFs nem eventos de reembolso/pagamento que nao sejam esses registros. Documentos pendentes so podem ser encontrados pelos dados ja identificados e pelo nome do arquivo. A autenticidade fiscal continua dependendo da conferencia apropriada.
+
+ATUALIZAR
+Use Verificar atualizacao no app V2 e aplique 1.50.0. Mesma chave de assinatura, mesmo schema de dados e mesmo canal Atualizacoes-Navegador-V2. Nao precisa reinstalar ou importar dados novamente. Abertura no Firefox e instancia unica/backup da 1.49.2 foram mantidos.
+
+VALIDACAO
+22 testes do mecanismo de busca, inicializacao/navegacao em DOM simulado e leitura de desempenho sem gravacao na base atual. A integracao visual real no Firefox e o fluxo completo entre processos de atualizacao dependem da homologacao no computador do usuario. Nenhum dado real foi alterado durante o desenvolvimento.

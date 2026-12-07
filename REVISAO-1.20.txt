@@ -1,0 +1,35 @@
+VERSÃO 1.20 — EMPRESAS FIXAS NA IMPORTAÇÃO SEMANAL DE HIPER PIX
+
+Cada escolha em Selecione a empresa é salva imediatamente na pasta Dados,
+independentemente de concluir o lote ou fechar/cancelar a janela de importação.
+A associação não depende da data, arquivo nem extração da semana.
+Ela relaciona nome/região da linha da planilha ao CNPJ e nome do cadastro escolhido.
+O aplicativo reutiliza essa escolha nas semanas seguintes até você selecionar outra.
+Ao trocar a seleção, a nova associação substitui a anterior e fica no histórico.
+
+Associações salvas incluem uma referência da empresa, para continuar disponíveis
+mesmo se não houver cadastro na nova extração. Ao confirmar os valores da nova
+semana, o sistema cria os cadastros que faltarem para aquela extração/tomador.
+Isso não copia saldos, apurações ou números de nota da semana anterior.
+
+Salvar a escolha não importa valores. Os campos Hiper PIX só são preenchidos
+quando você confirma a prévia do lote. Apuração dos canhotos e adicionais continuam
+preservados. O mesmo arquivo continua bloqueado contra importação repetida.
+Nome/região diferentes na planilha podem exigir uma nova associação.
+
+COMO ATUALIZAR
+1. Baixe um backup JSON no aplicativo atual.
+2. Extraia o ZIP em uma nova pasta e abra INICIAR_APP.bat.
+3. Restaure seu backup para preservar dados e associações anteriores.
+4. Em Importar HIPER PIX, selecione as empresas que faltarem. Cada escolha salva
+   na hora, sem precisar resolver todas as pendências antes.
+5. Na semana seguinte, importe a nova planilha, confira a extração e os valores.
+6. Para trocar uma empresa, altere a seleção na mesma tela.
+As associações também acompanham o backup JSON.
+
+VALIDAÇÃO
+8 verificações de persistência semanal aprovadas: salvar sem importar, recuperar
+estado, mudar extração, reutilizar referência sem cadastro semanal existente,
+trocar empresa, rejeitar associação inválida, compatibilidade com backup antigo
+e remover associação. As 51 verificações anteriores continuam aprovadas.
+A interface mantém a prévia da versão 1.19, com explicação atualizada do salvamento.

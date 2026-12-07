@@ -1,0 +1,2 @@
+Reembolsos de planilhas importadas
+Selecione Outubro e o ano, depois Pagamentos. As empresas e valores da planilha aparecem para consulta e registro de pagamento. O registro pede confirmacao e cria evento auditavel separado, sem alterar a planilha importada. Geral do mes inclui o status atualizado. Valores ausentes ou invalidos exigem conferencia e nao permitem pagamento.

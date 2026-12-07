@@ -1,0 +1,48 @@
+(function(root){
+'use strict';
+const labels={base:'Apuração ou Hiper PIX',apuracao:'Apuração',pix:'Hiper PIX',bonus:'Bônus',extra:'Adicional 3,4%'};
+function extractionOf(p){return String(p.detected?.extraction||p.suggest?.extraction||p.expectedExtraction||'').trim()}
+function build(state,extraction,NF,generatedAt=new Date().toISOString()){
+ extraction=String(extraction).trim();if(!/^\d+$/.test(extraction))throw Error('Selecione a extração do relatório');
+ const takers=['PIO XII','KEV'];
+ const source=state.records.filter(r=>r.extraction===extraction&&!NF.invoiceExempt(r)),rows=[],allByTaker={'PIO XII':0,KEV:0},conferred={'PIO XII':0,KEV:0};
+ for(const r of source){allByTaker[r.taker]++;const notes=state.invoices.filter(i=>i.recordId===r.id),fields=[...(['apuracao','pix'].some(k=>Number.isSafeInteger(r[k]))?[]:['base']),...(r.taker==='PIO XII'?['bonus','extra'].filter(k=>r[k]!=null):[])].filter(k=>k==='base'||!Number.isSafeInteger(r[k])).map(k=>labels[k]);const complete=NF.complete(r),computed=complete?NF.total(r):null,expected=Number.isSafeInteger(computed)?computed:null;const sum=notes.reduce((n,i)=>n+i.amount,0),issued=notes.length&&Number.isSafeInteger(sum)?sum:null,issues=[],flags={missingInvoice:!notes.length&&expected!==0,missingFields:!!fields.length,valueMismatch:false,identity:false,multiple:notes.length>1,number:false};
+ if(fields.length)issues.push('Preencher: '+fields.join(', '));if(flags.missingInvoice)issues.push('Falta anexar NF');if(notes.length>1)issues.push('Mais de uma NF vinculada: revisar duplicidade/associação');
+ if(notes.some(i=>i.requiresIssuerReview||(i.cnpj&&NF.digits(i.cnpj)!==NF.digits(r.cnpj))||(i.taker&&i.taker!==r.taker)||(i.extraction&&String(i.extraction)!==r.extraction))){flags.identity=true;issues.push('Revisar CNPJ, tomador ou extração da NF')}
+ if(notes.some(i=>!/^\d+$/.test(i.number||'')||(r.expectedNumber&&i.number!==r.expectedNumber))){flags.number=true;issues.push('Número da NF inválido ou diferente do esperado')}
+ if(complete&&expected===null)issues.push('Total esperado fora do limite: revisar valores');
+ if(notes.length&&expected!==null&&issued!==expected){flags.valueMismatch=true;issues.push('Valor das NFs diferente do total esperado')}
+ if(!issues.length&&!['Conferida','Sem valor a emitir'].includes(NF.check(r,state.invoices)))issues.push(NF.check(r,state.invoices)||'Revisar dados do registro');
+ if(!issues.length&&notes.length)conferred[r.taker]++;
+ rows.push({recordId:r.id,company:root.NFCompanies?.cleanName(r.company,r.region)||r.company,cnpj:r.cnpj,region:r.region||'Sem região',taker:r.taker,extraction,fields,issues,flags,expected,issued,difference:expected!==null&&issued!==null?issued-expected:null,numbers:notes.map(i=>i.number),filenames:notes.map(i=>i.filename||''),closed:(state.editionLocks||[]).some(l=>l.extraction===extraction)});
+ }
+ const files=[];for(const [kind,list]of [['Apuração',state.pending||[]],['NF',state.nfPending||[]]])for(const p of list){const e=extractionOf(p);if(e&&e!==extraction)continue;files.push({kind,filename:p.filename,extraction:e||'Não identificada',unassigned:!e,taker:p.detected?.taker||p.suggest?.taker||'Não identificado',company:p.detected?.company||p.suggest?.company||'Não identificada',issues:[...(p.issues||[])]})}
+ const pending=rows.filter(r=>r.issues.length);
+ const counts={records:source.length,pendingRecords:pending.length,conferred:conferred['PIO XII']+conferred.KEV,withoutEmission:rows.filter(r=>!r.issues.length&&r.expected===0&&!r.numbers.length).length,files:files.length,unassigned:files.filter(f=>f.unassigned).length,missingInvoice:pending.filter(r=>r.flags.missingInvoice).length,missingFields:pending.filter(r=>r.flags.missingFields).length,valueMismatch:pending.filter(r=>r.flags.valueMismatch).length,identity:pending.filter(r=>r.flags.identity).length,multiple:pending.filter(r=>r.flags.multiple).length};
+ const groups=new Map();
+ for(const row of rows){
+  if(!groups.has(row.cnpj))groups.set(row.cnpj,new Map());
+  groups.get(row.cnpj).set(row.taker,row);
+ }
+ const pairs=[...groups.values()].map(group=>({group,company:group.get('PIO XII')||group.get('KEV')}))
+  .filter(({group})=>takers.some(t=>!group.has(t)||group.get(t).issues.length))
+  .sort((a,b)=>a.company.region.localeCompare(b.company.region,'pt-BR',{numeric:true})||a.company.company.localeCompare(b.company.company,'pt-BR')||a.company.cnpj.localeCompare(b.company.cnpj))
+  .flatMap(({group,company})=>takers.map(taker=>group.get(taker)||{
+   recordId:null,company:company.company,cnpj:company.cnpj,region:company.region,taker,extraction,
+   fields:[],issues:['Tomador sem cadastro no sorteio','Falta anexar NF'],flags:{missingInvoice:true},
+   expected:null,issued:null,difference:null,numbers:[],filenames:[],closed:company.closed
+  }));
+ return {extraction,generatedAt,revision:state.revision||0,closed:(state.editionLocks||[]).some(l=>l.extraction===extraction),counts,byTaker:Object.fromEntries(takers.map(t=>[t,{records:allByTaker[t],conferred:conferred[t],pending:pending.filter(r=>r.taker===t).length,missingInvoice:pending.filter(r=>r.taker===t&&r.flags.missingInvoice).length,missingFields:pending.filter(r=>r.taker===t&&r.flags.missingFields).length,valueMismatch:pending.filter(r=>r.taker===t&&r.flags.valueMismatch).length}])),rows:pairs,files};
+}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>v===null?'Não calculado':(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function fragment(report,{actions=false}={}){
+ const r=report,c=r.counts;let html='<div class="pending-report wide"><p>Extração <strong>'+esc(r.extraction)+'</strong> · '+(r.closed?'Fechada':'Aberta')+' · Gerado em '+esc(new Date(r.generatedAt).toLocaleString('pt-BR'))+' · revisão local '+r.revision+'</p><p><strong>'+c.pendingRecords+' registro(s) pendente(s)</strong> de '+c.records+' · '+c.conferred+' conferido(s) · '+c.withoutEmission+' sem valor a emitir · '+c.files+' arquivo(s) para associar/revisar.</p><p>Cada empresa com pendência aparece em duas linhas, primeiro PIO XII e depois KEV. O resumo conta os cadastros existentes. Campos obrigatórios em branco não são tratados como zero. Pode haver somente apuração ou somente Hiper PIX; o campo ausente equivale a zero no cálculo. É necessário preencher ao menos um dos dois. Total preenchido com zero dispensa a NF daquele tomador. A RIB CAP é dispensada de NF e fica fora deste relatório.</p><table><thead><tr><th>Tomador</th><th>Pendentes</th><th>Sem NF</th><th>Campos em branco</th><th>Valor divergente</th></tr></thead><tbody>'+['PIO XII','KEV'].map(t=>'<tr><td>'+t+'</td>'+['pending','missingInvoice','missingFields','valueMismatch'].map(k=>'<td>'+r.byTaker[t][k]+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ if(!c.records)html+='<p><strong>Não há apurações registradas nesta extração.</strong></p>';else if(!r.rows.length&&!c.files)html+='<p><strong>Nenhuma pendência encontrada nesta cópia dos dados.</strong></p>';
+ html+='<h3>Empresas para retomar</h3><table><thead><tr><th>Empresa / CNPJ / Região</th><th>Tomador</th><th>O que falta</th><th>Total esperado</th><th>Valor NFs</th><th>Diferença</th><th>Notas / arquivos</th>'+(actions?'<th>Ação</th>':'')+'</tr></thead><tbody>'+r.rows.map(x=>'<tr><td>'+esc(x.company)+'<br>'+esc(x.cnpj)+'<br>'+esc(x.region)+'</td><td>'+esc(x.taker)+'</td><td>'+(x.issues.length?x.issues.map(esc).join('<br>'):x.expected===0&&!x.numbers.length?'Sem valor a emitir':'NF conferida')+'</td><td>'+esc(money(x.expected))+'</td><td>'+esc(x.issued===null?'Sem NF':money(x.issued))+'</td><td>'+esc(x.difference===null?'—':money(x.difference))+'</td><td>'+esc(x.numbers.join(', ')||'—')+'<br>'+x.filenames.map(esc).join('<br>')+'</td>'+(actions&&x.recordId&&x.issues.length?'<td><button type="button" data-pending-record="'+esc(x.recordId)+'">'+(x.closed?'Localizar':'Revisar')+'</button></td>':actions?'<td>—</td>':'')+'</tr>').join('')+'</tbody></table><h3>Arquivos aguardando revisão/associação</h3>';
+ if(c.unassigned)html+='<p><strong>'+c.unassigned+' arquivo(s) sem extração identificada aparecem como alerta global.</strong> Confira a qual sorteio pertencem.</p>';
+ html+='<table><thead><tr><th>Tipo</th><th>Arquivo</th><th>Extração / tomador</th><th>Motivo</th></tr></thead><tbody>'+r.files.map(f=>'<tr><td>'+esc(f.kind)+'</td><td>'+esc(f.filename)+'</td><td>'+esc(f.extraction)+' / '+esc(f.taker)+'</td><td>'+f.issues.map(esc).join('<br>')+'</td></tr>').join('')+'</tbody></table><p>Relatório do momento da geração. Os valores não são alterados ao consultar ou exportar. Acompanhe o que foi resolvido gerando outro relatório no dia seguinte.</p></div>';return html;
+}
+function document(report){return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pendências — extração '+esc(report.extraction)+'</title><style>body{font:14px Arial,sans-serif;color:#183747;margin:28px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #cddce4;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf3f8}p{line-height:1.5}h1{color:#0759ad}@media print{body{margin:0;font-size:11px}thead{display:table-header-group}tr{break-inside:avoid}h3{break-after:avoid}@page{size:A4 landscape;margin:12mm}}</style><h1>Relatório de pendências</h1><p>Para imprimir ou salvar em PDF, use a opção Imprimir do navegador (Ctrl+P).</p>'+fragment(report)+'</html>'}
+const api={build,fragment,document,extractionOf};root.NFPendingReport=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);

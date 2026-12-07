@@ -1,0 +1,5 @@
+Sistema de Apuração de NFs v1.46 para navegador
+Extraia todo o ZIP e abra INICIAR_APP.bat. Feche a versão anterior antes de abrir.
+Esta versão usa a base principal em %LOCALAPPDATA%\Sistema-Apuracao-NFs\Dados.
+Lançamentos feitos na cópia de teste estão em uma base separada. Preserve a pasta de teste para conferência.
+O pacote é para abertura manual. O botão continua verificando publicações assinadas.

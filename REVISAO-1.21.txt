@@ -1,0 +1,44 @@
+VERSÃO 1.21 — LEITURA DE NOTAS DANFSe 2.0
+
+CAUSA IDENTIFICADA NO PDF RECEBIDO
+A nota de Araraquara utiliza o modelo DANFSe 2.0, com prestador/fornecedor,
+tomador/adquirente e valor da operação/serviço. O PDF tem texto legível.
+A sequência interna do texto não acompanha a ordem visual: alguns rótulos
+aparecem depois dos valores e campos de colunas distintas ficam misturados.
+O leitor anterior procurava apenas rótulos seguidos diretamente pelos dados.
+Também havia uma expressão genérica de número que podia captar os primeiros
+dígitos do CNPJ após uma referência à NFS-e. Essa leitura foi restringida.
+
+CORREÇÃO
+O aplicativo agora usa a posição dos campos no DANFSe 2.0 para identificar:
+- CNPJ dentro da seção prestador/fornecedor, separado do CNPJ do tomador.
+- Tomador dentro da seção tomador/adquirente.
+- Número logo abaixo do rótulo Número da NFS-e, na mesma coluna.
+- Valor abaixo de Valor da Operação / Serviço, na mesma coluna.
+A edição descrita como Edição nº ... do dia ... também identifica a extração.
+Valores de impostos, descontos e retenções não são usados como valor de emissão.
+Casos com dados divergentes ou identificação incompleta continuam para revisão.
+A associação exige cadastro do CNPJ, tomador e extração correspondentes.
+
+COMO ATUALIZAR E CORRIGIR A PENDÊNCIA
+1. Baixe um backup JSON no aplicativo atual.
+2. Extraia o ZIP em uma pasta nova, abra INICIAR_APP.bat e restaure o backup.
+3. Clique em Importar lote de NFS-e e selecione novamente o PDF original.
+   A leitura nova inclui a posição dos campos. Tentar novamente sobre uma
+   pendência criada na versão antiga não recupera essa informação sozinho.
+4. Se a associação for segura, a pendência antiga com o mesmo arquivo é removida.
+5. Se persistir Nenhum cadastro correspondente, confira no cadastro o CNPJ do
+   prestador, o tomador e a extração. O nome do arquivo não define a empresa.
+6. Notas já associadas não são duplicadas pela nova importação.
+
+VALIDAÇÃO
+PDF original de Douglas conferido visualmente e lido com o mesmo PDF.js do app.
+Reconhecimento: NF 1283; prestador 14.325.406/0001-59; PIO XII; edição 376;
+valor da operação/serviço R$ 1.859,00.
+Importação no navegador concluída com 1 nota associada e 0 pendências, usando
+cadastro de teste. Os valores de apuração no teste são ilustrativos e não foram
+recuperados do seu cadastro real. Nenhum dado de teste acompanha o pacote.
+12 verificações específicas aprovadas: campos reais, ordem de texto, alinhamento,
+prestador separado do tomador, divergências, duplicidade e substituição da
+pendência antiga. As 59 verificações anteriores continuam aprovadas.
+As associações semanais fixas de Hiper PIX continuam funcionando.

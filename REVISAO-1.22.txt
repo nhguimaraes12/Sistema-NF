@@ -1,0 +1,23 @@
+VERSÃO 1.22 — CONFERÊNCIA DO MODELO DA NOTA DE BEATRIZ
+
+PDF recebido conferido visualmente e extraído com o PDF.js do aplicativo.
+A versão 1.21 já reconhecia CNPJ do prestador 37.754.296/0001-46,
+número da NFS-e 512, valor da operação/serviço R$ 760,00 e tomador PIO XII.
+Foi incluída a expressão EDIÇÃO NUMERO 376 DO DIA ..., usada na descrição,
+para reconhecer a extração 376 mesmo havendo cadastros em outras semanas.
+As escritas abreviadas Edição nº, n° e Edição 376 continuam reconhecidas.
+
+TESTE
+Associação testada com três cadastros: mesmo CNPJ em extrações 375/376 e KEV 376.
+Somente o cadastro PIO XII / 376 foi selecionado; número e valor foram preenchidos.
+Nenhuma apuração nem valor de Hiper PIX foi alterado pela associação da nota.
+8 verificações novas aprovadas. As 71 verificações anteriores continuam aprovadas,
+incluindo o PDF de Douglas e as associações semanais fixas do Hiper PIX.
+Não foram usados dados do seu cadastro real; a correspondência exige que o
+CNPJ, tomador e extração corretos existam no backup que você restaurar.
+
+COMO USAR
+Faça backup no aplicativo atual. Extraia este pacote em uma nova pasta, abra
+INICIAR_APP.bat e restaure o backup. Em Importar lote de NFS-e, selecione
+novamente o PDF original para atualizar a leitura da pendência antiga.
+O mesmo PDF já associado não será duplicado.

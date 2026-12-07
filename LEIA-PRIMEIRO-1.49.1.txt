@@ -1,0 +1,1 @@
+﻿Versao 1.49.1: abertura automatica especificamente no Firefox. Procura em Program Files, Program Files (x86) e LocalAppData. Se nao conseguir abrir, o servidor permanece ativo e exibe o endereco para abrir manualmente no Firefox. Mantem a base V2, backups, assinatura, atualizador e todos os recursos da 1.49.0. Nao e necessario reinstalar.

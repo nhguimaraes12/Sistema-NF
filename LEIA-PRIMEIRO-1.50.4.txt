@@ -1,0 +1,4 @@
+REEMBOLSOS E RELATORIO DO GERENTE
+1. Em Pagamentos, use Desfazer pago, informe o motivo e confirme. O status volta a Nao pago, com historico preservado. Funciona com pagamentos individuais, de lote e da planilha antiga.
+2. No Relatorio do gerente, empresas da planilha antiga ficam disponiveis para selecao. Para outra planilha, clique Importar planilha e escolha XLSX ou CSV. Selecione mes, aba, cabecalho e colunas: Regiao, Empresa, Numeros de NF e Valor do reembolso. Total emitido e opcional. Confira a previa e confirme. As linhas importadas ficam selecionadas para exportar.
+Numeros de NF podem ser separados por espaco, virgula, ponto e virgula ou barra. Valor deve ser o reembolso em reais, sem aplicar percentual. Importacao nesta tela alimenta somente o relatorio, sem lancar pagamentos ou alterar apuracoes. Arquivos repetidos e linhas duplicadas sao bloqueados. XLS antigo: salve como XLSX ou CSV.

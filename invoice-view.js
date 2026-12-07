@@ -1,0 +1,5 @@
+(function(root){
+'use strict';
+function select(state,taker='all',{extraction='',search=''}={}){const records=new Map(state.records.map(r=>[r.id,r])),normal=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),term=normal(search).trim(),digits=String(search).replace(/\D/g,'');const linked=state.invoices.filter(i=>{const r=records.get(i.recordId);return r&&(!extraction||r.extraction===extraction)&&(!term||normal([r.company,r.cnpj,i.number,i.filename].join(' ')).includes(term)||(digits.length>=3&&r.cnpj.includes(digits)))});const counts={all:linked.length,'PIO XII':0,KEV:0};for(const i of linked){const who=records.get(i.recordId).taker;if(who in counts)counts[who]++}const rows=linked.filter(i=>taker==='all'||records.get(i.recordId).taker===taker),sum=list=>{const n=list.reduce((n,i)=>n+i.amount,0);return Number.isSafeInteger(n)?n:null};return {counts,rows,total:sum(rows),totals:Object.fromEntries(['PIO XII','KEV'].map(t=>[t,sum(rows.filter(i=>records.get(i.recordId).taker===t))]))}}
+const api={select};root.NFInvoiceView=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
