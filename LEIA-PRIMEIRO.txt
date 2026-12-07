@@ -1,0 +1,6 @@
+REPARO DA SINCRONIZACAO
+1. Feche a janela CMD do Sistema de Apuracao de NFs. Fechar so a aba do Firefox nao basta.
+2. Extraia este ZIP em uma pasta. Execute REPARAR.bat, sem administrador.
+3. O reparo confere a assinatura do pacote e a versao do sincronizador, preserva copias dos dados e do codigo anterior e substitui somente Sync.ps1. Nao apaga arquivos do Drive nem altera estado.json.
+4. Reabra o sistema pelo atalho habitual. Sincronize e clique Verificar atualizacao para instalar 1.50.6. O historico grande pode levar mais tempo para conferir na primeira sincronizacao.
+Se o CMD estiver aberto, o reparo para sem substituir arquivos.
